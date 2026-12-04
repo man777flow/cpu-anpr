@@ -1,0 +1,11 @@
+# torch CPU is installed separately (see setup_env.ps1):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# Everything else. Versions pinned for Python 3.11.
+ultralytics==8.3.0
+opencv-python==4.10.0.84
+fast-alpr==0.1.0
+onnxruntime==1.19.2
+PyYAML==6.0.2
+numpy<2.0
+flask==3.0.3
+waitress==3.0.0

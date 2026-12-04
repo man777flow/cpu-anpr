@@ -1,0 +1,12 @@
+# Local / runtime artifacts — do not commit
+config.yaml          # real config with RTSP credentials
+venv/
+data/
+logs/
+nssm/
+__pycache__/
+*.pyc
+*.onnx
+*.log
+deploy_key.py        # local helper, not part of the project
+setup.pid

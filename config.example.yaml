@@ -1,0 +1,51 @@
+# ANPR — configuration template. Copy to config.yaml and fill in your values.
+# Nothing is hardcoded; the service reads this file at startup.
+
+cameras:
+  - name: cam1
+    # Main-stream RTSP URL. The path depends on the camera vendor (probe with probe_rtsp.py):
+    #   Dahua/ActiveCam: /cam/realmonitor?channel=1&subtype=0  (or /live/main on some firmware)
+    #   Hikvision:       /Streaming/Channels/101
+    rtsp: "rtsp://USER:PASSWORD@CAMERA_IP:554/live/main"
+    # Passage-zone ROI as frame fractions [x1, y1, x2, y2], 0..1. null = the full frame.
+    # Compute from saved frames: python analyze_roi.py
+    roi: null
+
+  # Add another camera with the same block, then: nssm restart ANPR
+  # - name: cam2
+  #   rtsp: "rtsp://USER:PASSWORD@CAMERA_IP:554/live/main"
+  #   roi: null
+
+capture:
+  target_fps: 6
+  reconnect_min_sec: 2
+  reconnect_max_sec: 60
+
+retention_days: 90       # keep history at most N days (deletes DB rows + frame files)
+
+ocr:
+  model: cct-xs-v2-global-model   # tools/bench3.py: 24.7% clean reads vs 13.6% for the european model
+  passage_gap_sec: 3.0
+  passage_max_sec: 8.0           # bumper-to-bumper queues have no gaps — split by duration
+  min_confidence: 0.50   # below this, do not write to the DB
+  dedup_window_sec: 60   # do not record the same plate on the same camera twice inside this window
+  # A passage that did not fit the Russian plate format is stored as raw text only if it
+  # was seen long enough and confidently — otherwise the DB fills with OCR junk
+  # (synthetic examples: `___0`, `000000`, `XXXX00`).
+  unformatted_min_frames: 5
+  unformatted_min_conf: 0.75
+  # A vehicle was seen but the plate was not read -> one "unrecognized" row with the best
+  # frame, if the passage had at least unknown_min_frames (a single flare does not count).
+  # Those rows cannot be told apart, so they use a wider dedup window of their own.
+  unknown_min_frames: 5
+  unknown_dedup_sec: 180
+
+paths:
+  db: "C:/anpr/data/anpr.sqlite"
+  frames: "C:/anpr/data/frames"
+  log: "C:/anpr/logs/anpr.log"
+
+logging:
+  level: INFO
+  max_bytes: 10485760
+  backups: 5
