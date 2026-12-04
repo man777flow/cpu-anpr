@@ -26,7 +26,7 @@ fail = 0
 for cam in cfg["cameras"]:
     name, rtsp = cam["name"], cam["rtsp"]
     if any(m in name or m in rtsp for m in PLACEHOLDER_MARKERS):
-        print(f"[{name}] SKIPPED \u2014 placeholder, fill in config.yaml")
+        print(f"[{name}] SKIPPED — placeholder, fill in config.yaml")
         continue
     os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "rtsp_transport;tcp"
     cap = cv2.VideoCapture(rtsp, cv2.CAP_FFMPEG)

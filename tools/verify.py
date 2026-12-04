@@ -5,7 +5,7 @@ import sqlite3
 import sys
 import urllib.request
 
-DB = r"C:\\anpr\\data\\anpr.sqlite"
+DB = r"C:\anpr\data\anpr.sqlite"
 con = sqlite3.connect(DB)
 cols = [r[1] for r in con.execute("PRAGMA table_info(plates)")]
 print("columns:", cols)

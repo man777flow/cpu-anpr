@@ -3,7 +3,7 @@ r"""
 How many DB rows are outside the Russian plate format, and how they break
 down by passage length and read confidence. Use this to set the short-passage
 cutoff from data rather than by guesswork.
-Run: C:\\anpr\\venv\\Scripts\\python.exe C:\\anpr\\tools\\stats_unformatted.py
+Run: C:\anpr\venv\Scripts\python.exe C:\anpr\tools\stats_unformatted.py
 
 Note: this estimate is optimistic. The live filter requires AGREEMENT across
 frames (how many frames read exactly the same string), while the DB only
@@ -17,7 +17,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import plate_ru
 
-DB = os.environ.get("ANPR_DB", r"C:\\anpr\\data\\anpr.sqlite")
+DB = os.environ.get("ANPR_DB", r"C:\anpr\data\anpr.sqlite")
 MIN_FRAMES = int(os.environ.get("MIN_FRAMES", "5"))
 MIN_CONF = float(os.environ.get("MIN_CONF", "0.75"))
 

@@ -2,8 +2,8 @@
 """
 Benchmark OCR models from fast-plate-ocr against the european baseline
 on a local sample of saved frames (does not touch a live capture pipeline).
-Metrics: fit% \u2014 share of reads that fit the Russian plate format;
-clean% \u2014 fitted without symbol repair.
+Metrics: fit% — share of reads that fit the Russian plate format;
+clean% — fitted without symbol repair.
 """
 import glob
 import os
@@ -17,7 +17,7 @@ import yaml
 from fast_alpr import ALPR
 from plate_ru import coerce
 
-OUT = open(r"C:\\anpr\\logs\\bench3.txt", "w", encoding="utf-8")
+OUT = open(r"C:\anpr\logs\bench3.txt", "w", encoding="utf-8")
 
 
 def say(msg):
@@ -25,7 +25,7 @@ def say(msg):
     OUT.flush()
 
 
-CFG = r"C:\\anpr\\config.yaml"
+CFG = r"C:\anpr\config.yaml"
 DETECTOR = "yolo-v9-t-384-license-plate-end2end"
 MODELS = [
     "european-plates-mobile-vit-v2-model",   # baseline for comparison
@@ -64,6 +64,7 @@ def bench(model, frames, roi):
             text = text.strip().upper()
             total += 1
             c = getattr(getattr(r, "ocr", None), "confidence", 0.0) or 0.0
+            # newer models return per-character confidence — average it
             conf_sum += float(sum(c) / len(c)) if isinstance(c, (list, tuple)) and c else float(c or 0.0)
             got = coerce(text)
             if got:

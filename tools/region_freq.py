@@ -4,7 +4,7 @@ Frequency of three-digit region codes among strings that otherwise fit a
 Russian plate (letter-3digits-2letters + 3 digits). A real issued code
 shows up often; OCR noise shows up a handful of times. Use this to decide
 what belongs in REGIONS3 from camera data, not from memory.
-Run: C:\\anpr\\venv\\Scripts\\python.exe C:\\anpr\\tools\\region_freq.py
+Run: C:\anpr\venv\Scripts\python.exe C:\anpr\tools\region_freq.py
 """
 import os
 import re
@@ -14,7 +14,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import plate_ru
 
-DB = os.environ.get("ANPR_DB", r"C:\\anpr\\data\\anpr.sqlite")
+DB = os.environ.get("ANPR_DB", r"C:\anpr\data\anpr.sqlite")
 PAT = re.compile("^([%s])(\\d{3})([%s]{2})(\\d{3})$" % (plate_ru.LETTERS, plate_ru.LETTERS))
 
 con = sqlite3.connect(DB)
